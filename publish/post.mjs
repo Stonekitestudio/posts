@@ -11,7 +11,9 @@
 //      DRY_RUN=1 (print the requests, publish nothing), NOW (ISO time, for tests), ALT_TEXT=1
 //      (send alt text on Instagram images; off until the first live test confirms the field),
 //      WAIT_AHEAD_MIN (if an approved post is due within this many minutes, wait for it and post
-//      it on time; GitHub's schedule only ran about every 6 hours in Nov 2026, so post.yml sets 330).
+//      it on time; GitHub's schedule only ran about every 6 hours in Nov 2026, so post.yml sets 330),
+//      VIDEO_BASE (reels, since 2026-12-01: jsDelivr pinned to the commit, because GitHub raw serves
+//      .mp4 as application/octet-stream and jsDelivr as video/mp4; GitHub raw is the fallback).
 // Usage: node publish/post.mjs [queueDir]
 import { readdir, readFile, writeFile, access } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -49,17 +51,42 @@ async function api(method, path, params = {}) {
   return json;
 }
 
-async function ready(container) {
-  for (let i = 0; i < 30; i++) {
+async function ready(container, tries = 30) {
+  for (let i = 0; i < tries; i++) {
     const { status_code } = await api('GET', `/${container}`, { fields: 'status_code' });
     if (status_code === 'FINISHED') return;
     if (status_code === 'ERROR' || status_code === 'EXPIRED') throw new Error(`Instagram could not process container ${container} (${status_code})`);
     await new Promise((r) => setTimeout(r, 4000));
   }
-  throw new Error(`container ${container} still not ready after 2 minutes`);
+  throw new Error(`container ${container} still not ready after ${Math.round((tries * 4) / 60)} minutes`);
+}
+
+// A reel: Instagram fetches the video itself and needs time to process it (up to 10 minutes here).
+async function reelToInstagram(p, videoUrls) {
+  const ig = env.IG_USER_ID || 'IG_USER_ID';
+  let lastError;
+  for (const video_url of videoUrls) {
+    try {
+      const creation = (await api('POST', `/${ig}/media`, { media_type: 'REELS', video_url, caption: p.caption, share_to_feed: 'true', thumb_offset: String(p.thumbOffset ?? 0) })).id;
+      await ready(creation, 150);
+      const { id } = await api('POST', `/${ig}/media_publish`, { creation_id: creation });
+      const { permalink } = await api('GET', `/${id}`, { fields: 'permalink' });
+      return { id, permalink };
+    } catch (e) { lastError = e; console.log(`    reel from ${video_url.split('/').slice(2, 3)} failed: ${e.message}`); }
+  }
+  throw lastError;
+}
+async function reelToFacebook(p, videoUrls) {
+  const page = env.PAGE_ID || 'PAGE_ID';
+  let lastError;
+  for (const file_url of videoUrls) {
+    try { return { id: (await api('POST', `/${page}/videos`, { file_url, description: p.caption })).id }; } catch (e) { lastError = e; }
+  }
+  throw lastError;
 }
 
 async function toInstagram(p, urls) {
+  if (p.video) return reelToInstagram(p, urls);
   const ig = env.IG_USER_ID || 'IG_USER_ID';
   const alt = (i) => (env.ALT_TEXT && p.alt?.[i] ? { alt_text: p.alt[i] } : {});
   let creation;
@@ -78,6 +105,7 @@ async function toInstagram(p, urls) {
 }
 
 async function toFacebook(p, urls) {
+  if (p.video) return reelToFacebook(p, urls);
   const page = env.PAGE_ID || 'PAGE_ID';
   if (urls.length === 1) {
     const r = await api('POST', `/${page}/photos`, { url: urls[0], message: p.caption });
@@ -124,7 +152,9 @@ for (const f of folders) {
 
   if (!DRY && missingKeys().length) { failures++; console.log(`NOT POSTED ${f}: missing ${missingKeys().join(', ')} (GitHub secrets)`); continue; }
   console.log(`posting ${f} (due ${due.toISOString()})`);
-  const urls = p.files.map((file) => `${(env.RAW_BASE || 'RAW_BASE').replace(/\/$/, '')}/${QUEUE}/${encodeURIComponent(f)}/${file}`);
+  const at = (base, file) => `${(base || 'RAW_BASE').replace(/\/$/, '')}/${QUEUE}/${encodeURIComponent(f)}/${file}`;
+  // a reel: the video's addresses, best first; a post: one image address per slide
+  const urls = p.video ? [env.VIDEO_BASE, env.RAW_BASE].filter(Boolean).map((base) => at(base, p.video)) : p.files.map((file) => at(env.RAW_BASE, file));
   for (const [name, fn] of [['instagram', toInstagram], ['facebook', toFacebook]]) {
     if (done[name]) continue;
     try {

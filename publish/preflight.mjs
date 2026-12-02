@@ -2,7 +2,9 @@
 // posting time. Instagram: creates a media container from the first image and waits until
 // Instagram has fetched and processed it. The container is never published and expires on its
 // own within 24 hours. Facebook: uploads the image as an unpublished photo, then deletes it.
-// Runs in the check workflow. Env as post.mjs: IG_USER_ID, PAGE_ID, PAGE_TOKEN, RAW_BASE.
+// Since 2026-12-01 it also rehearses the next queued REEL the same way: an unpublished REELS
+// container from the video (jsDelivr, then GitHub raw), and an unpublished Page video, deleted after.
+// Runs in the check workflow. Env as post.mjs: IG_USER_ID, PAGE_ID, PAGE_TOKEN, RAW_BASE, VIDEO_BASE.
 import { readdir, readFile, access } from 'node:fs/promises';
 import { join } from 'node:path';
 
@@ -18,14 +20,20 @@ async function api(method, path, params = {}) {
 }
 
 const folders = (await readdir(QUEUE, { withFileTypes: true }).catch(() => [])).filter((d) => d.isDirectory()).map((d) => d.name).sort();
-let next;
-for (const f of folders) if (!(await access(join(QUEUE, f, 'posted.json')).then(() => true, () => false))) { next = f; break; }
-if (!next) { console.log('Nothing queued to rehearse.'); process.exit(0); }
+let next, nextReel;
+for (const f of folders) {
+  if (await access(join(QUEUE, f, 'posted.json')).then(() => true, () => false)) continue;
+  const q = JSON.parse(await readFile(join(QUEUE, f, 'post.json'), 'utf8'));
+  if (q.video) { if (!nextReel) nextReel = f; } else if (!next) next = f;
+}
+if (!next && !nextReel) { console.log('Nothing queued to rehearse.'); process.exit(0); }
+let ok = true;
+if (nextReel) ok = (await rehearseReel(nextReel)) && ok;
+if (!next) { console.log(ok ? 'REHEARSAL PASSED' : 'REHEARSAL FAILED'); process.exit(ok ? 0 : 1); }
 const p = JSON.parse(await readFile(join(QUEUE, next, 'post.json'), 'utf8'));
 const url = `${env.RAW_BASE.replace(/\/$/, '')}/${QUEUE}/${encodeURIComponent(next)}/${p.files[0]}`;
 console.log(`Rehearsing ${next} (${p.files.length} image${p.files.length > 1 ? 's' : ''}, due ${p.date} ${p.time} ${p.timezone})`);
 
-let ok = true;
 try {
   const head = await fetch(url, { method: 'HEAD' });
   console.log(`Image address: ${head.status} ${head.headers.get('content-type')}`);
@@ -49,3 +57,36 @@ try {
 } catch (e) { ok = false; console.log(`Facebook rehearsal failed: ${e.message}`); }
 console.log(ok ? 'REHEARSAL PASSED' : 'REHEARSAL FAILED');
 process.exit(ok ? 0 : 1);
+
+// A reel: Instagram must fetch and process the video (up to 10 minutes); Facebook gets it unpublished.
+async function rehearseReel(f) {
+  const r = JSON.parse(await readFile(join(QUEUE, f, 'post.json'), 'utf8'));
+  const urls = [env.VIDEO_BASE, env.RAW_BASE].filter(Boolean).map((b) => `${b.replace(/\/$/, '')}/${QUEUE}/${encodeURIComponent(f)}/${r.video}`);
+  console.log(`Rehearsing reel ${f} (due ${r.date} ${r.time} ${r.timezone})`);
+  let good = false;
+  for (const video_url of urls) {
+    try {
+      const head = await fetch(video_url, { method: 'HEAD' });
+      console.log(`Video address (${video_url.split('/')[2]}): ${head.status} ${head.headers.get('content-type')}`);
+      const c = await api('POST', `/${env.IG_USER_ID}/media`, { media_type: 'REELS', video_url, caption: '' });
+      let status = '';
+      for (let i = 0; i < 120 && status !== 'FINISHED'; i++) {
+        status = (await api('GET', `/${c.id}`, { fields: 'status_code' })).status_code;
+        if (status === 'ERROR' || status === 'EXPIRED') break;
+        if (status !== 'FINISHED') await new Promise((res) => setTimeout(res, 5000));
+      }
+      console.log(`Instagram fetched and processed the reel: ${status} (not published)`);
+      if (status === 'FINISHED') { good = true; break; }
+    } catch (e) { console.log(`Instagram reel rehearsal failed from ${video_url.split('/')[2]}: ${e.message}`); }
+  }
+  let fb = false;
+  for (const file_url of urls) {
+    try {
+      const v = await api('POST', `/${env.PAGE_ID}/videos`, { file_url, published: 'false' });
+      await api('DELETE', `/${v.id}`);
+      console.log(`Facebook took the reel as an unpublished video (${file_url.split('/')[2]}), then it was deleted`);
+      fb = true; break;
+    } catch (e) { console.log(`Facebook reel rehearsal failed from ${file_url.split('/')[2]}: ${e.message}`); }
+  }
+  return good && fb;
+}
