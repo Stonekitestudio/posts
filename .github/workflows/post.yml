@@ -36,6 +36,7 @@ jobs:
           PAGE_ID: ${{ secrets.PAGE_ID }}
           PAGE_TOKEN: ${{ secrets.PAGE_TOKEN }}
           RAW_BASE: https://raw.githubusercontent.com/${{ github.repository }}/main
+          VIDEO_BASE: https://cdn.jsdelivr.net/gh/${{ github.repository }}@${{ github.sha }}  # reels: served as video/mp4
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '1' || '' }}
           ALT_TEXT: '1'  # Instagram accepted alt text in the rehearsal, 2026-11-18
           WAIT_AHEAD_MIN: '330'
