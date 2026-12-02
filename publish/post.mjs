@@ -76,11 +76,23 @@ async function reelToInstagram(p, videoUrls) {
   }
   throw lastError;
 }
+// Facebook: the Page Reels flow (start, Facebook fetches the hosted file, finish). The plain /videos
+// upload needs a permission our key doesn't have (rehearsal, 2026-12-01: "(#200) ... sufficient
+// administrative permission"); the Reels flow works with pages_manage_posts.
 async function reelToFacebook(p, videoUrls) {
   const page = env.PAGE_ID || 'PAGE_ID';
   let lastError;
   for (const file_url of videoUrls) {
-    try { return { id: (await api('POST', `/${page}/videos`, { file_url, description: p.caption })).id }; } catch (e) { lastError = e; }
+    try {
+      const { video_id } = await api('POST', `/${page}/video_reels`, { upload_phase: 'start' });
+      if (DRY) console.log(`    [dry run] POST rupload.facebook.com/video-upload/… file_url=${file_url}`);
+      else {
+        const up = await fetch(`https://rupload.facebook.com/video-upload/${env.GRAPH_VERSION || 'v23.0'}/${video_id}`, { method: 'POST', headers: { Authorization: `OAuth ${env.PAGE_TOKEN}`, file_url } }).then((r) => r.json()).catch(() => ({}));
+        if (!up.success) throw new Error(`Facebook could not fetch the reel: ${JSON.stringify(up).slice(0, 160)}`);
+      }
+      await api('POST', `/${page}/video_reels`, { upload_phase: 'finish', video_id, video_state: 'PUBLISHED', description: p.caption });
+      return { id: video_id };
+    } catch (e) { lastError = e; }
   }
   throw lastError;
 }
@@ -145,9 +157,12 @@ for (const f of folders) {
   const donePath = join(dir, 'posted.json');
   const done = await access(donePath).then(async () => JSON.parse(await readFile(donePath, 'utf8')), () => ({}));
   if (done.instagram && done.facebook) continue;
+  if (done.facebookHeld) continue;
   if (!p.approved) { console.log(`skip ${f}: no record of the owner's yes`); continue; }
   const due = zoned(p.date, p.time, p.timezone || 'America/New_York');
   if (due > NOW) continue;
+  // one platform posted, the other kept failing: stop retrying after 6 hours and say so once
+  if (NOW - due > LATE_MS && done.instagram && !done.facebook) { done.facebookHeld = `Facebook still failing ${NOW.toISOString()}: stopped retrying, ask the owner`; if (!DRY) await writeFile(donePath, JSON.stringify(done, null, 2)); console.log(`HELD on Facebook ${f}`); failures++; continue; }
   if (NOW - due > LATE_MS && !done.instagram && !done.facebook) { if (!done.held) { done.held = `more than 6 hours late at ${NOW.toISOString()}: not posted, ask the owner`; if (!DRY) await writeFile(donePath, JSON.stringify(done, null, 2)); } console.log(`HELD ${f}: ${done.held}`); continue; }
 
   if (!DRY && missingKeys().length) { failures++; console.log(`NOT POSTED ${f}: missing ${missingKeys().join(', ')} (GitHub secrets)`); continue; }
