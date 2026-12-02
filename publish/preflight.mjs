@@ -79,12 +79,15 @@ async function rehearseReel(f) {
       if (status === 'FINISHED') { good = true; break; }
     } catch (e) { console.log(`Instagram reel rehearsal failed from ${video_url.split('/')[2]}: ${e.message}`); }
   }
+  // Facebook: the Page Reels flow up to the point of publishing (start, fetch the file), then delete
   let fb = false;
   for (const file_url of urls) {
     try {
-      const v = await api('POST', `/${env.PAGE_ID}/videos`, { file_url, published: 'false' });
-      await api('DELETE', `/${v.id}`);
-      console.log(`Facebook took the reel as an unpublished video (${file_url.split('/')[2]}), then it was deleted`);
+      const { video_id } = await api('POST', `/${env.PAGE_ID}/video_reels`, { upload_phase: 'start' });
+      const up = await fetch(`https://rupload.facebook.com/video-upload/${env.GRAPH_VERSION || 'v23.0'}/${video_id}`, { method: 'POST', headers: { Authorization: `OAuth ${env.PAGE_TOKEN}`, file_url } }).then((r) => r.json()).catch(() => ({}));
+      await api('DELETE', `/${video_id}`);
+      if (!up.success) throw new Error(`could not fetch the file: ${JSON.stringify(up).slice(0, 160)}`);
+      console.log(`Facebook fetched the reel into an unpublished Reels upload (${file_url.split('/')[2]}), then it was deleted`);
       fb = true; break;
     } catch (e) { console.log(`Facebook reel rehearsal failed from ${file_url.split('/')[2]}: ${e.message}`); }
   }
