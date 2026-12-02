@@ -42,7 +42,8 @@ async function api(method, path, params = {}) {
   if (DRY) {
     const shown = Object.fromEntries(Object.entries(params).map(([k, v]) => [k, k === 'caption' || k === 'message' ? `${String(v).slice(0, 40)}…` : v]));
     console.log(`    [dry run] ${method} ${path} ${JSON.stringify(shown)}`);
-    return { id: `dry${++fake}`, status_code: 'FINISHED', permalink: 'https://instagram.com/p/dry' };
+    ++fake;
+    return { id: `dry${fake}`, video_id: `dry${fake}`, status_code: 'FINISHED', permalink: 'https://instagram.com/p/dry' };
   }
   const body = new URLSearchParams({ ...params, access_token: env.PAGE_TOKEN });
   const res = method === 'GET' ? await fetch(`${G}${path}?${body}`) : await fetch(`${G}${path}`, { method, body });
