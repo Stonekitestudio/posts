@@ -146,7 +146,24 @@ async function waitForNext(folders) {
   NOW = new Date();
 }
 
-if (process.argv[1]?.endsWith('post.mjs')) await main();
+// NEXT_WAKE=1: print the seconds until the next run should start (WAIT_AHEAD_MIN before the next
+// approved, unposted post), or nothing if the queue has no future post. post.yml's "next" job uses
+// it to start the following run itself, because GitHub's schedule skipped 15 hours on 2026-12-02.
+async function nextWake() {
+  const folders = (await readdir(QUEUE, { withFileTypes: true }).catch(() => [])).filter((d) => d.isDirectory()).map((d) => d.name);
+  let next = null;
+  for (const f of folders) {
+    const dir = join(QUEUE, f);
+    const p = JSON.parse(await readFile(join(dir, 'post.json'), 'utf8'));
+    const done = await access(join(dir, 'posted.json')).then(async () => JSON.parse(await readFile(join(dir, 'posted.json'), 'utf8')), () => ({}));
+    if (!p.approved || done.held || done.facebookHeld || (done.instagram && done.facebook)) continue;
+    const due = zoned(p.date, p.time, p.timezone || 'America/New_York');
+    if (due > NOW && (!next || due < next)) next = due;
+  }
+  if (next) console.log(Math.max(0, Math.round((next - NOW - WAIT_MS) / 1000)));
+}
+
+if (process.argv[1]?.endsWith('post.mjs')) await (env.NEXT_WAKE ? nextWake() : main());
 
 async function main() {
 const folders = (await readdir(QUEUE, { withFileTypes: true }).catch(() => [])).filter((d) => d.isDirectory()).map((d) => d.name).sort();
