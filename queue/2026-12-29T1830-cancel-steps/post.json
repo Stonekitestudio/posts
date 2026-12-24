@@ -1,0 +1,28 @@
+{
+  "id": "cancel-steps",
+  "date": "2026-12-29",
+  "time": "18:30",
+  "timezone": "America/New_York",
+  "caption": "Here’s where the real Cancel button is.\n\niPhone: Settings > your name > Subscriptions > pick the one > Cancel Subscription.\n\nAndroid: Play Store > your picture > Payments & subscriptions > Subscriptions > pick the one > Cancel subscription.\n\nNot on either list? You probably signed up on a website. Your card statement shows who charged you, and that’s who to cancel with.\n\nTwo things people miss:\n• Deleting the app doesn’t cancel the subscription.\n• On a free trial, Apple says to cancel at least 24 hours before it ends.\n\nSave this for your next free trial.",
+  "alt": [
+    "“Can’t find the Cancel button?” An orange cup tips over beside a cream button that says Cancel.",
+    "On an iPhone: Settings, Your name, Subscriptions, Pick the one, Cancel Subscription. Not there? Scroll down a bit.",
+    "On Android: Play Store app, Your picture (top right), Payments & subscriptions, Subscriptions, Pick the one, Cancel subscription.",
+    "“Not on either list?” A card statement with one line circled in orange. Look at who charged you. That’s who to cancel with.",
+    "“Deleting the app doesn’t cancel it.” An app icon sits in an orange cup, still tied by a cord to a button that says “Still charged”.",
+    "“On a free trial?” Six days as buttons, the last one orange: “Cancel by here”. Below them: “Trial ends”. Apple says to cancel at least 24 hours before it ends.",
+    "“Save this one.” iPhone: Settings, your name, Subscriptions. Android: Play Store, your picture, Payments & subscriptions, Subscriptions. Anywhere else: whoever is on your card statement. stonekitestudio.com."
+  ],
+  "files": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg",
+    "4.jpg",
+    "5.jpg",
+    "6.jpg",
+    "7.jpg"
+  ],
+  "job": "saves",
+  "stage": "all",
+  "approved": "2026-12-24, owner: 'queue everything'"
+}
