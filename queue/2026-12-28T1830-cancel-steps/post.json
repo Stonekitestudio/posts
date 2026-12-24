@@ -1,6 +1,6 @@
 {
   "id": "cancel-steps",
-  "date": "2026-12-29",
+  "date": "2026-12-28",
   "time": "18:30",
   "timezone": "America/New_York",
   "caption": "Here’s where the real Cancel button is.\n\niPhone: Settings > your name > Subscriptions > pick the one > Cancel Subscription.\n\nAndroid: Play Store > your picture > Payments & subscriptions > Subscriptions > pick the one > Cancel subscription.\n\nNot on either list? You probably signed up on a website. Your card statement shows who charged you, and that’s who to cancel with.\n\nTwo things people miss:\n• Deleting the app doesn’t cancel the subscription.\n• On a free trial, Apple says to cancel at least 24 hours before it ends.\n\nSave this for your next free trial.",
@@ -24,5 +24,5 @@
   ],
   "job": "saves",
   "stage": "all",
-  "approved": "2026-12-24, owner: 'queue everything'"
+  "approved": "2026-12-24, owner: 'queue everything'; new time 2026-12-24, owner: 'move the other five to the new times'"
 }

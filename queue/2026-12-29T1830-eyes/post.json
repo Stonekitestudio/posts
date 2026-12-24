@@ -1,6 +1,6 @@
 {
   "id": "eyes",
-  "date": "2027-01-02",
+  "date": "2026-12-29",
   "time": "18:30",
   "timezone": "America/New_York",
   "caption": "Where did your eyes go on each slide?\n\nThese are five simple ways to tell people where to look:\n1. Color: one bright thing, the rest quiet.\n2. Size: clearly bigger, not a little bigger.\n3. Space: empty room around the thing that matters.\n4. Direction: an arrow, a line or a person’s gaze.\n5. Focus: turn everything else down.\n\nBefore you make a flyer, a slide or a website, choose the one thing people should see first. Then use one of these on it. If everything is loud, nothing gets seen.\n\nSave this for the next thing you make.",
@@ -22,5 +22,5 @@
   ],
   "job": "saves",
   "stage": "all",
-  "approved": "2026-12-24, owner: 'queue everything'"
+  "approved": "2026-12-24, owner: 'queue everything'; new time 2026-12-24, owner: 'move the other five to the new times'"
 }

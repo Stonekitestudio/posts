@@ -1,7 +1,7 @@
 {
   "id": "cancel-button",
   "date": "2026-12-28",
-  "time": "18:30",
+  "time": "08:30",
   "timezone": "America/New_York",
   "caption": "Did you spot it?\n\nIt was in the bottom left the whole time: tiny, gray and nowhere near where you were looking. Some websites hide their Cancel button the same way.\n\nNext time you can’t find one:\n1. Look for small gray text, even at the very bottom.\n2. Read the big bright button twice. It may be the one that keeps you.\n3. Search the page for the word “cancel”. That’s Ctrl+F on a computer (Command+F on a Mac) or Find on Page on a phone.\n\nSend this to someone who’s still paying for something they don’t use.\n\nThe scene is animated and the offers on it are made up.",
   "video": "video.mp4",
@@ -9,5 +9,5 @@
   "files": [],
   "job": "reach",
   "stage": "all",
-  "approved": "2026-12-24, owner: 'queue everything'"
+  "approved": "2026-12-24, owner: 'queue everything'; new time 2026-12-24, owner: 'move the other five to the new times'"
 }

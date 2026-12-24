@@ -1,0 +1,28 @@
+{
+  "id": "reader-mode",
+  "date": "2027-01-01",
+  "time": "18:30",
+  "timezone": "America/New_York",
+  "caption": "This button is already in your browser. It strips a page down to the words and pictures.\n\niPhone (Safari): tap the page button by the address > Show Reader.\nAndroid (Chrome): three dots > Show Reading mode.\nComputer: in Chrome, right-click > Open in reading mode. In Safari, page button > Show Reader.\n\nTwo more:\n• On iPhone you can make it automatic for a site you read a lot: page button > Website Settings > Use Reader Automatically.\n• Tired of “Allow alerts?” In Chrome, go to Settings > Site settings > Notifications and turn it off. On a computer, open Privacy and security first.\n\nIt’s made for articles, so not every page offers it. Some pop-ups, like cookie choices, may still ask first.\n\nSave this for the next recipe you try to read.",
+  "alt": [
+    "“Your browser can hide all this.” A web page buried under pop-ups: Accept cookies? Get our newsletter! Still there? Open in the app.",
+    "“On an iPhone.” A drawn phone with the page button by the address circled in orange. In Safari, tap the page button by the address. Then Show Reader.",
+    "“On Android.” A drawn phone with the three dots circled in orange. In Chrome, tap the three dots. Then Show Reading mode.",
+    "“On a computer.” Chrome: right-click, Open in reading mode. Safari: page button, Show Reader.",
+    "“Set it and forget it.” A big orange switch turned on. For sites you read a lot, on iPhone: page button, Website Settings, Use Reader Automatically.",
+    "“Stop ‘Allow alerts?’” The pop-up drops into an orange bin. In Chrome: three dots, Settings, Site settings, Notifications, off. On a computer, open Privacy and security first.",
+    "“Save this one.” iPhone: Safari, page button, Show Reader. Android: Chrome, three dots, Show Reading mode. Computer: Chrome, right-click, Open in reading mode. Safari, page button, Show Reader. Made for articles. Not every page has it. stonekitestudio.com."
+  ],
+  "files": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg",
+    "4.jpg",
+    "5.jpg",
+    "6.jpg",
+    "7.jpg"
+  ],
+  "job": "saves",
+  "stage": "all",
+  "approved": "2026-12-24, owner: 'Queue all ten. I approve the five new posts'"
+}

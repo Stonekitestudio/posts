@@ -1,0 +1,30 @@
+{
+  "id": "password-steps",
+  "date": "2026-12-30",
+  "time": "18:30",
+  "timezone": "America/New_York",
+  "caption": "Adding “1!” to a password you already use barely helps. It’s what most people do, so it’s an easy guess.\n\nDo this instead:\n1. Go long. 16 characters or more.\n2. Use four random words that don’t belong together.\n3. Never use the same one twice. If one site leaks it, every account that shares it is open.\n4. Let your phone remember them. iPhone has the Passwords app (iOS 18 and later). Android has Google Password Manager.\n5. Turn on two-step verification. Start with your email, because that’s where password resets go.\n\nOnly have five minutes? Do your email account today and the rest later.\n\nPlease don’t use any password from this post.\n\nSave it for the next time a site asks you to make one.",
+  "alt": [
+    "“Adding ‘1!’ barely helps.” Dark keys spell Password. A cream 1 and ! have been stuck on the end. Do this instead.",
+    "“Everyone does it.” Five identical rows of keys spell Password1! So it’s what attackers are likely to guess.",
+    "“Go long instead.” Sixteen numbered keys, the last one dark. 16 characters or more.",
+    "“Use 4 random words.” Keys spell teapot, glacier, violin, mustard. They shouldn’t go together. And don’t use these ones.",
+    "“Never use it twice.” Dominoes labeled email, bank, photos and shop fall into each other. One leaked password opens the rest.",
+    "“Don’t memorize them.” A tray full of loose keys. Your phone keeps them for you. iPhone: the Passwords app. Android: Google Password Manager.",
+    "“Add a second lock.” Two padlocks side by side. Turn on two-step verification. Start with your email.",
+    "“Save this one.” Long: 16 characters or more. Random: 4 to 7 words that don’t go together. Different: one password per account. Stored: in your phone’s password app. Locked twice: two-step verification, email first. stonekitestudio.com."
+  ],
+  "files": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg",
+    "4.jpg",
+    "5.jpg",
+    "6.jpg",
+    "7.jpg",
+    "8.jpg"
+  ],
+  "job": "saves",
+  "stage": "all",
+  "approved": "2026-12-24, owner: 'Queue all ten. I approve the five new posts'"
+}
