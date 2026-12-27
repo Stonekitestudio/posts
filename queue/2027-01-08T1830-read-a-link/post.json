@@ -1,0 +1,28 @@
+{
+  "id": "read-a-link",
+  "date": "2027-01-08",
+  "time": "18:30",
+  "timezone": "America/New_York",
+  "caption": "How to read a link before you tap it:\n\n1. Find the first single slash. Ignore everything after it. (The two in https:// don’t count. No slash? Use the very end.)\n\n2. Read back from there. The last name and its ending are the real owner. In login.tallpinebank.com, that’s tallpinebank.com.\n\n3. Ignore the front. Anyone can write a bank’s name there.\n\nTo see the real address first: press and hold the link on a phone, or rest the mouse on it on a computer. Let go without opening it.\n\nNot sure? Don’t tap. Type the address yourself, use the app, or call the number on the back of your card.\n\nSome endings have two parts, like .co.uk. Then the owner is the name just before them.\n\nSave this for the next “Your account is locked”. The bank and links here are made up.",
+  "alt": [
+    "“How to read a link before you tap it.” tallpinebank.com in gray, .sign-in.help in orange. This part is in charge. It takes three seconds.",
+    "“1. Find the first single slash.” login.tallpinebank.com / pay. Ignore everything after it. The two in https:// don’t count. No slash? Use the very end.",
+    "“2. Read back from there.” The last name and its ending are the real owner. Here: tallpinebank.com.",
+    "“3. Ignore the front.” Anyone can put a bank’s name there. The first belongs to sign-in.help. The second, tallpinebank-login.com, is a different name.",
+    "“See it first.” A message says Your account is locked, with an Unlock now button and its real address, sign-in.help. Phone: press and hold the link. Computer: rest the mouse on it. The real address shows up.",
+    "“Not sure? Don’t tap.” Type it yourself. Or use the app, or the number on the back of your card. Never the number in the message.",
+    "“Save this one.” Find the slash, read back, ignore the front. Not sure? Go to the site or the app yourself. stonekitestudio.com."
+  ],
+  "files": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg",
+    "4.jpg",
+    "5.jpg",
+    "6.jpg",
+    "7.jpg"
+  ],
+  "job": "saves",
+  "stage": "all",
+  "approved": "2026-12-27, owner: 'Queue all ten'"
+}

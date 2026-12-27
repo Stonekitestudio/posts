@@ -1,0 +1,28 @@
+{
+  "id": "bigger-text",
+  "date": "2027-01-06",
+  "time": "18:30",
+  "timezone": "America/New_York",
+  "caption": "Make any phone easier to read:\n\niPhone: Settings > Display & Brightness > Text Size. Drag the slider.\n\nStill too small? Settings > Accessibility > Display & Text Size > Larger Text. The slider goes further there.\n\nAndroid: Settings > Accessibility > Display size and text. Font size, display size and bold text are all on one page.\n\nOne small website on a computer: Ctrl and + (Command and + on a Mac). Ctrl or Command and 0 sets it back.\n\nIf you make flyers, menus or websites, hold yours at arm’s length. If you can’t read it, make it bigger.\n\nSave this, then do your parents’ phones.",
+  "alt": [
+    "“Make any phone easier to read.” Three blocks with the letter A, small to large, the largest orange. Then do your parents’ phones.",
+    "“iPhone: text size.” A phone shows a Text Size slider. Settings, Display & Brightness, Text Size. Drag the slider.",
+    "“Still too small?” Larger Text. Settings, Accessibility, Display & Text Size, Larger Text. The slider goes further here.",
+    "“Android: one page.” Font size, Display size, Bold text. Settings, Accessibility, Display size and text.",
+    "“One small website?” Keys: Ctrl and +. On a computer, that zooms the page. Command and + on a Mac. Ctrl or Command and 0 sets it back.",
+    "“If you make things:” Sale ends Sunday, once small and gray on gray, once big and dark on cream. Big and dark on light beats small and gray on gray. Hold it at arm’s length to check.",
+    "“Save this one.” The iPhone, Android and computer steps in one list. stonekitestudio.com."
+  ],
+  "files": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg",
+    "4.jpg",
+    "5.jpg",
+    "6.jpg",
+    "7.jpg"
+  ],
+  "job": "saves",
+  "stage": "all",
+  "approved": "2026-12-27, owner: 'Queue all ten'"
+}

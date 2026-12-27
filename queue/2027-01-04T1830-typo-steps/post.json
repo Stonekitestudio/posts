@@ -1,0 +1,30 @@
+{
+  "id": "typo-steps",
+  "date": "2027-01-04",
+  "time": "18:30",
+  "timezone": "America/New_York",
+  "caption": "Three ways to catch your own typos:\n\n1. Let it be read to you.\niPhone: Settings > Accessibility > Read & Speak > turn on Speak Selection. Then select any text and tap Speak.\nWord: Review > Read Aloud.\n\n2. Change the font. Once it stops looking familiar, the odd word jumps out.\n\n3. Start at the end. Read the last sentence first, then the one before it.\n\nThen check names, dates, prices and links. A spell checker won’t tell you the date is wrong.\n\nSave this for the next email that matters.",
+  "alt": [
+    "“You can’t see your own typos.” Four blocks read: I sent / it to the / the whole / team. The third one is orange.",
+    "“Your brain reads what you meant.” Two orange blocks both say “the”. It already knows the sentence, so it skips over the mistakes. Make it look or sound new.",
+    "“1. Let it be read to you.” A dark speaker with an orange ring. You’ll hear the mistake you couldn’t see.",
+    "“Your phone can do it.” iPhone: Settings, Accessibility, Read & Speak, Speak Selection. Then select any text and tap Speak. Word: Review, Read Aloud.",
+    "“2. Change the font.” “teh meeting” on one block, then “teh” large and orange. Bigger, or a font you never use. It stops looking familiar, and the odd word jumps out.",
+    "“3. Start at the end.” Three numbered sentences in reverse order. Last sentence first. Out of order, your brain can’t guess what’s next.",
+    "“Check these twice.” Names, dates, prices, links. A spell checker won’t tell you it’s Thursday the 7th, not the 8th.",
+    "“Save this one.” Have it read out loud, switch the font, read the last sentence first. Then check names, dates, prices and links. Still nervous? Wait ten minutes and read it again. stonekitestudio.com."
+  ],
+  "files": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg",
+    "4.jpg",
+    "5.jpg",
+    "6.jpg",
+    "7.jpg",
+    "8.jpg"
+  ],
+  "job": "saves",
+  "stage": "all",
+  "approved": "2026-12-27, owner: 'Queue all ten'"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "free-up-space",
+  "date": "2027-01-07",
+  "time": "18:30",
+  "timezone": "America/New_York",
+  "caption": "Phone full? Try these before you delete a single photo:\n\n1. See what’s taking the space. iPhone: Settings > General > iPhone Storage. Android: open Settings and search for Storage.\n\n2. Turn 4K down. iPhone: Settings > Camera > Record Video.\n\n3. Keep the big copies online. iPhone, with iCloud Photos on: turn on Optimize iPhone Storage. Google Photos: tap your picture > Free up space on this device. It removes only what’s already backed up.\n\n4. Offload apps you never open. iPhone Storage > pick the app > Offload App. Its documents and data stay.\n\n5. Empty the bin. Photos > Recently Deleted. Look through it first, because that one is final.\n\nSave this for the next “Storage almost full”.",
+  "alt": [
+    "“Phone full? Keep the photos.” A storage bar that is nearly full. Five places to get space back.",
+    "“1. See what’s taking it.” iPhone: Settings, General, iPhone Storage. Android: Settings, then search for Storage.",
+    "“2. Turn 4K down.” 4K at 60 fps, 400 MB a minute. 1080p at 30 fps, 60 MB a minute. iPhone: Settings, Camera, Record Video. Sizes are approximate.",
+    "“3. Store the big copies online.” iPhone, with iCloud Photos on: turn on Optimize iPhone Storage. Google Photos: tap your picture, then Free up space on this device.",
+    "“4. Offload apps you never open.” iPhone Storage, pick the app, Offload App. The app goes, its documents and data stay.",
+    "“5. Empty the bin.” Deleted photos wait there for 30 days. iPhone: Photos, Recently Deleted. Look first: emptying it is final.",
+    "“Save this one.” Look, Video, Photos, Apps and Bin, each with its path. stonekitestudio.com."
+  ],
+  "files": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg",
+    "4.jpg",
+    "5.jpg",
+    "6.jpg",
+    "7.jpg"
+  ],
+  "job": "saves",
+  "stage": "all",
+  "approved": "2026-12-27, owner: 'Queue all ten'"
+}

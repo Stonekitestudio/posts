@@ -1,0 +1,28 @@
+{
+  "id": "undo-list",
+  "date": "2027-01-05",
+  "time": "18:30",
+  "timezone": "America/New_York",
+  "caption": "Five undos worth knowing:\n\nClosed tab (Chrome): Ctrl + Shift + T. On a Mac, Command + Shift + T.\n\nSent email (Gmail): tap Undo. To get the full 30 seconds, open Gmail on a computer > Settings > See all settings > Undo Send.\n\nDeleted photo: iPhone, Photos > Recently Deleted. Google Photos, Trash, if the photo was backed up. Both keep it for 30 days.\n\nRuined document (Google Docs, on a computer): click Last edit at the top right > pick an earlier version > Restore this version.\n\nText to the wrong person (iMessage): touch and hold it > Undo Send. You have 2 minutes, and they’ll see a note that you unsent it.\n\nSave this before you need it.",
+  "alt": [
+    "“Five undos worth knowing.” A big cream key says Undo. For the tab, the email, the photo, the document and the text.",
+    "“Closed the wrong tab?” Keys: Ctrl, Shift, T. Chrome on a computer. On a Mac, use Command for Ctrl. Press it again for the tab before that.",
+    "“Sent it too soon?” A bar says Message sent, with an orange Undo button. Gmail can give you 30 seconds. On a computer: Settings, See all settings, Undo Send.",
+    "“Deleted the photo?” Three instant photos. You have 30 days. iPhone: Photos, Recently Deleted. Google Photos, if backed up: Trash.",
+    "“Ruined the document?” Pages marked Today, Monday and Last week. Google Docs keeps the old ones. On a computer, click Last edit (top right), pick a version and restore it.",
+    "“Texted the wrong person?” A message says “Is she still talking?” iMessage: hold it, then Undo Send. You get 2 minutes. They’ll see a note that you unsent something.",
+    "“Save this one.” Tab: Ctrl or Command + Shift + T. Email: Gmail, Undo, up to 30 seconds. Photo: Recently Deleted or Trash, 30 days. Document: Google Docs, Last edit, Restore. Text: iMessage, Undo Send, 2 minutes. stonekitestudio.com."
+  ],
+  "files": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg",
+    "4.jpg",
+    "5.jpg",
+    "6.jpg",
+    "7.jpg"
+  ],
+  "job": "saves",
+  "stage": "all",
+  "approved": "2026-12-27, owner: 'Queue all ten'"
+}
