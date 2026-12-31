@@ -3,7 +3,7 @@
   "date": "2027-01-08",
   "time": "18:30",
   "timezone": "America/New_York",
-  "caption": "How to read a link before you tap it:\n\n1. Find the first single slash. Ignore everything after it. (The two in https:// don’t count. No slash? Use the very end.)\n\n2. Read back from there. The last name and its ending are the real owner. In login.tallpinebank.com, that’s tallpinebank.com.\n\n3. Ignore the front. Anyone can write a bank’s name there.\n\nTo see the real address first: press and hold the link on a phone, or rest the mouse on it on a computer. Let go without opening it.\n\nNot sure? Don’t tap. Type the address yourself, use the app, or call the number on the back of your card.\n\nSome endings have two parts, like .co.uk. Then the owner is the name just before them.\n\nSave this for the next “Your account is locked”. The bank and links here are made up.",
+  "caption": "How to read a link before you tap it:\n\n1. Find the first single slash. Ignore everything after it. (The two in https:// don’t count. No slash? Use the very end.)\n\n2. Read back from there. The last name and its ending are the real owner. In login.tallpinebank.com, that’s tallpinebank.com.\n\n3. Ignore the front. Anyone can write a bank’s name there.\n\nTo see the real address first: press and hold the link on a phone, or rest the mouse on it on a computer. Let go without opening it.\n\nNot sure? Don’t tap. Type the address yourself, use the app, or call the number on the back of your card.\n\nSome endings have two parts, like .co.uk. Then the owner is the name just before them.\n\nSave this for the next “Your account is locked”. The bank and links here are made up.\n\n#phishing #scamawareness #onlinesafety #cybersecurity #techtips",
   "alt": [
     "“How to read a link before you tap it.” tallpinebank.com in gray, .sign-in.help in orange. This part is in charge. It takes three seconds.",
     "“1. Find the first single slash.” login.tallpinebank.com / pay. Ignore everything after it. The two in https:// don’t count. No slash? Use the very end.",
@@ -24,5 +24,5 @@
   ],
   "job": "saves",
   "stage": "all",
-  "approved": "2026-12-27, owner: 'Queue all ten'"
+  "approved": "2026-12-27, owner: 'Queue all ten'; hashtags added 2026-12-31, owner: 'make sure to use hashtags on all posts from now on'"
 }

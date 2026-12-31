@@ -3,7 +3,7 @@
   "date": "2027-01-07",
   "time": "18:30",
   "timezone": "America/New_York",
-  "caption": "Phone full? Try these before you delete a single photo:\n\n1. See what’s taking the space. iPhone: Settings > General > iPhone Storage. Android: open Settings and search for Storage.\n\n2. Turn 4K down. iPhone: Settings > Camera > Record Video.\n\n3. Keep the big copies online. iPhone, with iCloud Photos on: turn on Optimize iPhone Storage. Google Photos: tap your picture > Free up space on this device. It removes only what’s already backed up.\n\n4. Offload apps you never open. iPhone Storage > pick the app > Offload App. Its documents and data stay.\n\n5. Empty the bin. Photos > Recently Deleted. Look through it first, because that one is final.\n\nSave this for the next “Storage almost full”.",
+  "caption": "Phone full? Try these before you delete a single photo:\n\n1. See what’s taking the space. iPhone: Settings > General > iPhone Storage. Android: open Settings and search for Storage.\n\n2. Turn 4K down. iPhone: Settings > Camera > Record Video.\n\n3. Keep the big copies online. iPhone, with iCloud Photos on: turn on Optimize iPhone Storage. Google Photos: tap your picture > Free up space on this device. It removes only what’s already backed up.\n\n4. Offload apps you never open. iPhone Storage > pick the app > Offload App. Its documents and data stay.\n\n5. Empty the bin. Photos > Recently Deleted. Look through it first, because that one is final.\n\nSave this for the next “Storage almost full”.\n\n#phonestorage #iphonetips #androidtips #techtips #declutter",
   "alt": [
     "“Phone full? Keep the photos.” A storage bar that is nearly full. Five places to get space back.",
     "“1. See what’s taking it.” iPhone: Settings, General, iPhone Storage. Android: Settings, then search for Storage.",
@@ -24,5 +24,5 @@
   ],
   "job": "saves",
   "stage": "all",
-  "approved": "2026-12-27, owner: 'Queue all ten'"
+  "approved": "2026-12-27, owner: 'Queue all ten'; hashtags added 2026-12-31, owner: 'make sure to use hashtags on all posts from now on'"
 }

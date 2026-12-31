@@ -3,11 +3,11 @@
   "date": "2027-01-08",
   "time": "08:30",
   "timezone": "America/New_York",
-  "caption": "Which one did you pick?\n\nIt’s the middle one: login.tallpinebank.com.\n\nThe front of a link can say anything, even your bank’s name. The end decides where it goes:\n• tallpinebank.com.sign-in.help belongs to sign-in.help\n• login.tallpinebank.com belongs to tallpinebank.com\n• tallpinebank-login.com is one long name that anyone could buy\n\nIf there’s a slash after the name, stop at the first one and read back from there.\n\nSend this to someone who taps first.\n\nThe bank and the links are made up.",
+  "caption": "Which one did you pick?\n\nIt’s the middle one: login.tallpinebank.com.\n\nThe front of a link can say anything, even your bank’s name. The end decides where it goes:\n• tallpinebank.com.sign-in.help belongs to sign-in.help\n• login.tallpinebank.com belongs to tallpinebank.com\n• tallpinebank-login.com is one long name that anyone could buy\n\nIf there’s a slash after the name, stop at the first one and read back from there.\n\nSend this to someone who taps first.\n\nThe bank and the links are made up.\n\n#phishing #scamalert #onlinesafety #cybersecurity #techtips",
   "video": "video.mp4",
   "thumbOffset": 0,
   "files": [],
   "job": "reach",
   "stage": "all",
-  "approved": "2026-12-27, owner: 'Queue all ten'"
+  "approved": "2026-12-27, owner: 'Queue all ten'; hashtags added 2026-12-31, owner: 'make sure to use hashtags on all posts from now on'"
 }
